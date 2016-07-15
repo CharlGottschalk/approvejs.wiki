@@ -19,7 +19,7 @@ Using ApproveJs you can automate validation using your own mechanisms like attac
    Via download:
 
    [Download](https://github.com/CharlGottschalk/approvejs/releases)
-2. Add the library before the end of your `</body>` tag
+2. Include the library before the end of your `</body>` tag
 
    ```html
    <script src="approve.min.js"></script>
