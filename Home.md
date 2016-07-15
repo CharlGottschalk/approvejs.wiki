@@ -13,7 +13,7 @@ Using ApproveJs you can automate validation using your own mechanisms like attac
    Via Bower:
 
    ```
-   $bower install approve-js
+   $bower install approvejs
    ```
 
    Via download:
