@@ -33,8 +33,8 @@ Using ApproveJs you can automate validation using your own mechanisms like attac
 ***
 #### More
 
-[[Built in tests|Built-In-Tests]]
+[[Built In Tests|Built-In-Tests]]
 
-[Validating values]()
+[[Validating Values|Validating-Values]]
 
-[Adding your own tests]()
+[[Adding Your Own Tests|Adding-Your-Own-Tests]]
