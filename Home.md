@@ -1,3 +1,40 @@
 # ApproveJs
 
-#### A simple validation library
+ApproveJs provides for simple validation. It does not attach itself to forms and inputs automatically and doesn't manipulate the DOM for you. Instead, you are left to handle the validation of a value, and displaying validation errors yourself.
+
+ApproveJs is useful if you like to have control over how validation errors are displayed and when values are validated.
+
+Using ApproveJs you can automate validation using your own mechanisms like attaching event handlers to inputs yourself, using event bindings from Vue.js or whatever pleases you.
+
+### Getting Started
+
+1. Get the library
+
+   Via Bower:
+
+   ```
+   $bower install approve-js
+   ```
+
+   Via download:
+
+   [Download](https://github.com/CharlGottschalk/approvejs/releases)
+2. Add the library before the end of your `</body>` tag
+
+   ```html
+   <script src="approve.min.js"></script>
+   ```
+3. Now you can approve / validate values
+
+   ```javascript
+   approve.value('hello world', {required: true});
+   ```
+
+***
+#### More
+
+[Built in tests]()
+
+[Validating values]()
+
+[Adding your own tests]()
