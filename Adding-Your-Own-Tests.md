@@ -88,7 +88,7 @@ Awesome! Now we can use our new test:
 var rule = {
    myTest: {
       startswith: 'Hello',
-      endsWith: 'world
+      endsWith: 'world'
    }
 };
 // Let's test a value with our new test.
