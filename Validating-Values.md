@@ -55,9 +55,9 @@ var rules = {
 
 As long as the test expects no parameters, any value will be treated as if it means to perform the test.
 
-Some tests, however require one or more parameters. For instance:
+Some tests, however, expect one or more parameters. For instance:
 
-The `min` test that checks for a minimum length, requires a single parameter, an integer value to test against:
+The `min` test that checks for a minimum length, expects a single parameter, an integer value to test against:
 
 ```javascript
 var rules = {
@@ -82,9 +82,9 @@ var result = approve.value('This text is longer than 5 characters', rules);
 
 That will do exactly the same thing, although, that seems a bit redundant. But hang on, there's a reason for that. Custom error messages.
 
-For tests that require more than one parameter, an object containing those parameters is required. For instance:
+For tests that expect more than one parameter, an object containing those parameters is required. For instance:
 
-The `range` test that checks whether a value has a minimum of *n* characters and a maximum of *n* characters requires two parameters, `min` and `max`. For example:
+The `range` test that checks whether a value has a minimum of *n* characters and a maximum of *n* characters expects two parameters, `min` and `max`. For example:
 
 ```javascript
 var rules = {
@@ -97,7 +97,7 @@ var rules = {
 var result = approve.value('This text is longer than 5 characters', rules);
 ```
 
-*The above test will fail, because the text is longer than 20 characters*
+*If an expected parameter is not present in the rules, ApproveJs will log an error to the console letting you know.*
 
 ### Custom Error Messages
 
