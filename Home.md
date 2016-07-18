@@ -28,8 +28,9 @@ Using ApproveJs you can automate validation using your own mechanisms like attac
    var result = approve.value('hello world', {required: true});
 
    if (result.approved) {
-      // Value is approved
+      // Value is approved - do something
    } else {
+      // Do something with the errors
       result.each(function(error) {
          console.log(error);
       });
