@@ -1,19 +1,6 @@
 ApproveJs ships with various tests built in to get you started right away.
 
-All tests return a default object as a result, always containing at least two properties.
-
-```javascript
-{
-   approved: true|false,
-   errors: []
-}
-```
-
-`result.approved` will be `true` if the test passed and `false` if the test failed.
-
-`result.errors` is an array containing any error messages if the test failed. [Accessing errors](#accessing-errors)
-
-Some tests, such as the strength test, might return additional properties with the default result.
+All tests return a default object as a [result](Test-Results).
 
 
 ### The following tests are included in ApproveJs:
@@ -27,6 +14,8 @@ Checks if the value is not empty or null or undefined.
 **Parameters:** *none*  
 
 **Result:** *default*
+
+**Message:** `'{title} is required'`
 
 ###### Example:
 
@@ -47,6 +36,8 @@ Checks if the value is a valid email address.
 
 **Result:** *default*
 
+**Message:** `'{title} must be a valid email address'`
+
 ###### Example:
 
 ```javascript
@@ -65,6 +56,8 @@ Check if the value is a valid web address.
 **Parameters:** *none*
 
 **Result:** *default*
+
+**Message:** `'{title} must be a valid web address'`
 
 ###### Example:
 
@@ -85,6 +78,8 @@ Checks if the value is a valid credit card number.
 
 **Result:** *default*
 
+**Message:** `'{title} must be a valid credit card number'`
+
 ###### Example:
 
 ```javascript
@@ -103,6 +98,8 @@ Checks if the value contains both letters and numbers.
 **Parameters:** *none*
 
 **Result:** *default*
+
+**Message:** `'{title} may only contain [A-Za-z] and [0-9]'`
 
 ###### Example:
 
@@ -123,6 +120,8 @@ Checks if the value is a number.
 
 **Result:** *default*
 
+**Message:** `'{title} may only contain [0-9]'`
+
 ###### Example:
 
 ```javascript
@@ -141,6 +140,8 @@ Checks if the value contains only letters.
 **Parameters:** *none*
 
 **Result:** *default*
+
+**Message:** `'{title} may only contain [A-Za-z]'`
 
 ##### Example:
 
@@ -161,6 +162,8 @@ Checks if the value is a valid decimal.
 
 **Result:** *default*
 
+**Message:** `'{title} must be a valid decimal'`
+
 ###### Example:
 
 ```javascript
@@ -180,6 +183,8 @@ Checks if the value is a valid currency value.
 
 **Result:** *default*
 
+**Message:** `'{title} must be a valid currency value'`
+
 ###### Example:
 
 ```javascript
@@ -198,6 +203,8 @@ Checks if the value is a valid ipv4 or ipv6 address.
 **Parameters:** *none*
 
 **Result:** *default*
+
+**Message:** `'{title} must be a valid IP address'`
 
 ###### Example:
 
@@ -220,6 +227,8 @@ Checks if the value has a minimum of _n_ characters.
 
 **Result:** *default*
 
+**Message:** `'{title} must be a minimum of {min} characters'`
+
 ###### Example:
 
 ```javascript
@@ -239,7 +248,9 @@ Checks if the value has a maximum of _n_ characters.
 
 - `max`: maximum length 
 
-**Result:** *default* 
+**Result:** *default*
+
+**Message:** `'{title} must be a maximum of {max} characters'`
 
 ###### Example:
 
@@ -263,6 +274,8 @@ Checks if the value's character length is between a minimum and maximum.
 
 **Result:** *default*
 
+**Message:** `'{title} must be a minimum of {min} and a maximum of {max} characters'`
+
 ###### Example:
 
 ```javascript
@@ -284,6 +297,8 @@ Checks if the value equals the value of another field.
 - `field`: `id` of form `input` to test against
 
 **Result:** *default*
+
+**Message:** `'{title} must be equal to {field}'`
 
 ###### Example:
 
@@ -309,6 +324,8 @@ Checks if the value passes a custom regular expression.
 - `regex`: a regular expression to test against
 
 **Result:** *default*
+
+**Message:** `'{title} did not pass the [{regex}] test'`
 
 ###### Example:
 
@@ -377,6 +394,9 @@ score: {
 - `result.score.isBonus`: Length >= minimum bonus length
 - `result.score.strength`: The strength percentage 0% to 100%
 
+
+**Message:** `'{title} did not pass the strength test.'`
+
 ###### Example:
 
 ```javascript
@@ -400,27 +420,3 @@ var rule = {
    max: 20
 };
 ```
-
-### Accessing Errors
-
-You can access errors returned by the result in one of two ways:
-
-##### Errors Property
-
-```javascript
-for (var i = result.errors.length - 1; i >= 0; i--) {
-   console.log(result.errors[i]);
-}
-```
-
-##### .each Method
-
-The result object exposes an `each()` method for easily getting to errors.
-
-```javascript
-result.each(function(error) {
-   console.log(error);
-});
-```
-
-_Error messages are already formatted, so you can just display them however you wish._
