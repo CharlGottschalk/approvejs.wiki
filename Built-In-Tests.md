@@ -1,6 +1,6 @@
 ApproveJs ships with various tests built in to get you started right away.
 
-All tests return an object as a result, always containing at least two properties.
+All tests return a default object as a result, always containing at least two properties.
 
 ```javascript
 {
@@ -13,76 +13,390 @@ All tests return an object as a result, always containing at least two propertie
 
 `result.errors` is an array containing any error messages if the test failed. These error messages are already formatted, so you can just display them however you wish.
 
+Some tests, such as the strength test, might return additional properties with the default result.
 
-### The following rules are included in ApproveJs:
 
-#### ***required***:
+### The following tests are included in ApproveJs:
+---
 
-   Checks if the value is not empty or null or undefined
-   
-   
-   
-   ```javascript
-   var result = approve.value('value', {required: true});
-   ```
+#### **required**
 
-#### ***email***:
 
-   Checks if the value is a valid email address
+Checks if the value is not empty or null or undefined.
 
-#### ***url***:
+**Parameters:** *none*  
 
-   Check if the value is a valid web address
+**Result:** *default*
 
-#### ***cc***:
+###### Example:
 
-   Checks if the value is a valid credit card number
+```javascript
+var rule = {
+   required: true
+};
+var result = approve.value('value', rule);
+```
 
-#### ***alphaNumeric***:
+---
 
-   Checks if the value contains both letters and numbers
+#### **email**
 
-#### ***numeric***:
+Checks if the value is a valid email address.
 
-   Checks if the value is a number
+**Parameters:** *none*
 
-#### ***alpha***:
+**Result:** *default*
 
-   Checks if the value contains only letters
+###### Example:
 
-#### ***decimal***:
+```javascript
+var rule = {
+   email: true
+};
+var result = approve.value('user@domain.com', rule);
+```
 
-   Checks if the value is a valid decimal
+---
 
-#### ***currency***:
+#### **url**
 
-   Checks if the value is a valid currency value
+Check if the value is a valid web address.
 
-#### ***ip***:
+**Parameters:** *none*
 
-   Checks if the value is a valid ipv4 or ipv6 address
+**Result:** *default*
 
-#### ***min***:
+###### Example:
 
-   Checks if the value has a minimum of _n_ characters
+```javascript
+var rule = {
+   url: true
+};
+var result = approve.value('http://www.domain.com', rule);
+```
 
-#### ***max***:
+---
 
-   Checks if the value has a maximum of _n_ characters
+#### **cc**
 
-#### ***range***:
+Checks if the value is a valid credit card number.
 
-   Checks if the value's character length is between a minimum and maximum
+**Parameters:** *none*
 
-#### ***equal***:
+**Result:** *default*
 
-   Checks if the value equals the value of another field
+###### Example:
 
-#### ***format***:
+```javascript
+var rule = {
+   cc: true
+};
+var result = approve.value('000000000000000', rule);
+```
 
-   Checks if the value passes a custom regular expression
+---
 
-#### ***strength***:
+#### **alphaNumeric**
 
-   Checks if the value is a strong password
+Checks if the value contains both letters and numbers.
 
+**Parameters:** *none*
+
+**Result:** *default*
+
+###### Example:
+
+```javascript
+var rule = {
+   alphaNumeric: true
+};
+var result = approve.value('Some Text 123', rule);
+```
+
+---
+
+#### **numeric**
+
+Checks if the value is a number.
+
+**Parameters:** *none*
+
+**Result:** *default*
+
+###### Example:
+
+```javascript
+var rule = {
+   numeric: true
+};
+var result = approve.value(123, rule);
+```
+
+---
+
+#### **alpha**
+
+Checks if the value contains only letters.
+
+**Parameters:** *none*
+
+**Result:** *default*
+
+##### Example:
+
+```javascript
+var rule = {
+   alpha: true
+};
+var result = approve.value('Some Text', rule);
+```
+
+---
+
+#### **decimal**
+
+Checks if the value is a valid decimal.
+
+**Parameters:** *none*
+
+**Result:** *default*
+
+###### Example:
+
+```javascript
+var rule = {
+   decimal: true
+};
+var result = approve.value(10.50, rule);
+```
+
+---
+
+#### **currency**
+
+Checks if the value is a valid currency value.
+
+**Parameters:** *none*
+
+**Result:** *default*
+
+###### Example:
+
+```javascript
+var rule = {
+   currency: true
+};
+var result = approve.value(9.99, rule);
+```
+
+---
+
+#### **ip**
+
+Checks if the value is a valid ipv4 or ipv6 address.
+
+**Parameters:** *none*
+
+**Result:** *default*
+
+###### Example:
+
+```javascript
+var rule = {
+   ip: true
+};
+var result = approve.value('192.16.118.25', rule);
+```
+
+---
+
+#### **min**
+
+Checks if the value has a minimum of _n_ characters.
+
+**Parameters:**
+
+- `min`: minimum length
+
+**Result:** *default*
+
+###### Example:
+
+```javascript
+var rule = {
+   min: 5
+};
+var result = approve.value('Some Text', rule);
+```
+
+---
+
+#### **max**
+
+Checks if the value has a maximum of _n_ characters.
+
+**Parameters:**
+
+- `max`: maximum length 
+
+**Result:** *default* 
+
+###### Example:
+
+```javascript
+var rule = {
+   max: 20
+};
+var result = approve.value('Some Text', rule);
+```
+
+---
+
+#### **range**
+
+Checks if the value's character length is between a minimum and maximum.
+
+**Parameters:** 
+
+- `min`: minimum length
+- `max`: maximum length
+
+**Result:** *default*
+
+###### Example:
+
+```javascript
+var rule = {
+   min: 5,
+   max: 20
+};
+var result = approve.value('Some Text', rule);
+```
+
+---
+
+#### **equal**
+
+Checks if the value equals the value of another field.
+
+**Parameters:** 
+
+- `field`: `id` of form `input` to test against
+
+**Result:** *default*
+
+###### Example:
+
+```html
+<input id="password" type="password" />
+```
+
+```javascript
+var rule = {
+   equal: 'password'
+};
+var result = approve.value('Some Text', rule);
+```
+
+---
+
+#### **format**
+
+Checks if the value passes a custom regular expression.
+
+**Parameters:** 
+
+- `regex`: a regular expression to test against
+
+**Result:** *default*
+
+###### Example:
+
+```javascript
+var rule = {
+   format: /^[A-Za-z]+$/
+};
+var result = approve.value('Some Text', rule);
+```
+
+---
+
+#### **strength**
+
+Checks if the value is a strong password like string.
+
+It checks based on a 6 point score:
+
+- value >= minimum required length ? +1 point
+- value contains at least one lowercase character ? +1 point\*
+- value contains at least one uppercase character ? +1 point\*
+- value contains at least one numeric character ? +1 point\*
+- value contains at least one special character ? +1 point\*
+- value >= minimum bonus length ? +1 point\*
+
+\*Point is only awarded if value >= minimum length.
+
+
+**Parameters:** *none*
+
+**Result:** 
+
+```javascript
+{           
+message: '',
+minimum: config.minimum,
+minimumBonus: config.minimumBonus,
+score: {
+   value: 0,
+   isMinimum: false,
+   hasLower: false,
+   hasUpper: false,
+   hasNumber: false,
+   hasSpecial: false,
+   isBonus: false,
+   strength: 0
+}
+```
+
+- `result.message`: The strength of the string based on points.
+   * 0: 'Very Weak',
+   * 1: 'Weak',
+   * 2: 'Better',
+   * 3: 'Almost',
+   * 4: 'Acceptable',
+   * 5: 'Strong',
+   * 6: 'Very Strong'
+- `result.minimum`: The assigned minimum length
+- `result.minimumBonus`: The assigned minimum bonus length
+- `result.score.value`: The calculated points
+- `result.score.isMinimum`: Length >= minimum
+- `result.score.hasLower`: Has at least one lower case character
+- `result.score.hasUpper`: Has at least one upper case character
+- `result.score.hasNumber`: Has at least one number
+- `result.score.hasSpecial`: Has at least one special character
+- `result.score.isBonus`: Length >= minimum bonus length
+- `result.score.strength`: The strength percentage 0% to 100%
+
+###### Example:
+
+```javascript
+var rule = {
+   strength: true
+};
+var result = approve.value('Some Text 123', rule);
+```
+
+---
+
+### Remember
+
+You can pass multiple tests with your rules object:
+
+```javascript
+var rule = {
+   required: true,
+   format: /^[A-Za-z]+$/,
+   min: 5,
+   max: 20
+};
+```
