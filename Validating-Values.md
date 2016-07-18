@@ -37,7 +37,7 @@ var rules = {
 };
 ```
 
-Will do exactly the same as:
+will do exactly the same as:
 
 ```javascript
 var rules = {
