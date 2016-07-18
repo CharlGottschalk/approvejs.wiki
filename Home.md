@@ -1,5 +1,3 @@
-# ApproveJs
-
 ApproveJs provides for simple validation. It does not attach itself to forms and inputs automatically and doesn't manipulate the DOM for you. Instead, you are left to handle the validation of a value, and displaying validation errors yourself.
 
 ApproveJs is useful if you like to have control over how validation errors are displayed and when values are validated.
