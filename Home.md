@@ -42,8 +42,6 @@ Using ApproveJs you can automate validation using your own mechanisms like attac
 ***
 #### More
 
-[[Built In Tests|Built-In-Tests]]
-
-[[Validating Values|Validating-Values]]
+[[Testing your values|Rules-And-Tests]]
 
 [[Adding Your Own Tests|Adding-Your-Own-Tests]]
