@@ -29,7 +29,33 @@ var result = approve.value('user@domain.com', rules);
 
 The above code will check whether the value is present (`required = true`) and whether it is a valid email address (`email = true`).
 
-You'll notice we only passed a boolean as the constraint for the `required` and `email` tests. That is because the `require` and `email` tests expect no parameters. Some tests, however require one or more parameters. For instance:
+You'll notice we only passed a boolean as the constraint for the `required` and `email` tests. That is because the `require` and `email` tests expect no parameters. We could have also passed in a string or integer and the result will be the same. For example:
+
+```javascript
+var rules = {
+   email: true
+};
+```
+
+Will do exactly the same as:
+
+```javascript
+var rules = {
+   email: 0
+};
+```
+
+or:
+
+```javascript
+var rules = {
+   email: 'doodoo'
+};
+```
+
+As long as the test expects no parameters, any value will be treated as if it means to perform the test.
+
+Some tests, however require one or more parameters. For instance:
 
 The `min` test that checks for a minimum length, requires a single parameter, an integer value to test against:
 
