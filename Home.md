@@ -30,10 +30,9 @@ Using ApproveJs you can automate validation using your own mechanisms like attac
    if (result.approved) {
       // Value is approved
    } else {
-      for (var i = result.errors.length - 1; i >= 0; i--) {
-         // Display error
-         console.log(result.errors[i]);
-      }
+      result.each(function(error) {
+         console.log(error);
+      });
    }
    ```
 
