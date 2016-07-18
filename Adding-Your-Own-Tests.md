@@ -39,7 +39,7 @@ mysTest.expects = [
 myTest.message = '{title} must start with {startswith} and end with {endsWith}!';
 ```
 
-_You'll notice two placeholders in the message. You can read more about that at [test results](Test-Results)._
+_You'll notice three placeholders in the message. You can read more about that at [test results](Test-Results)._
 
 Great, now we only need the required method that will perform our test when called by ApproveJs, `validate()`. ApproveJs will automatically call this function when testing a value against our test, and pass the value being tested as the first paramater, and the expected parameters as properties of an object, as the second parameter.
 
