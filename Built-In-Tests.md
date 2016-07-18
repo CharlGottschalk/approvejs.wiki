@@ -11,7 +11,7 @@ All tests return a default object as a result, always containing at least two pr
 
 `result.approved` will be `true` if the test passed and `false` if the test failed.
 
-`result.errors` is an array containing any error messages if the test failed. These error messages are already formatted, so you can just display them however you wish.
+`result.errors` is an array containing any error messages if the test failed. [Accessing errors](#accessing-errors)
 
 Some tests, such as the strength test, might return additional properties with the default result.
 
@@ -422,3 +422,5 @@ result.each(function(error) {
    console.log(error);
 });
 ```
+
+_Error messages are already formatted, so you can just display them however you wish._
