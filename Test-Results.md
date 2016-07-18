@@ -17,7 +17,7 @@ Some tests, such as the [strength](Buit-In-Tests#strength) test, might return ad
 
 You can access errors returned by the result in one of two ways:
 
-##### Errors Property
+##### `result.errors` property
 
 ```javascript
 for (var i = result.errors.length - 1; i >= 0; i--) {
@@ -25,7 +25,7 @@ for (var i = result.errors.length - 1; i >= 0; i--) {
 }
 ```
 
-##### .each Method
+##### `result.each` method
 
 The result object exposes an `each()` method for easily getting to errors.
 
