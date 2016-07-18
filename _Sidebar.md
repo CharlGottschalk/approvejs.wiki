@@ -1,6 +1,6 @@
 [[Getting Started|Home]]
 
-[[Rules and Tests|Rules-And-Tests]]
+[[Built In Tests|Built-In-Tests]]
 
 [[Validating Values|Validating-Values]]
 
