@@ -6,11 +6,17 @@ To run a test, ApproveJs exposes a single method called `value()`, that requires
 approve.value('value', rules);
 ```
 
-### The rules object:
+### The Rules Object:
 
 The rules object is how you will tell ApproveJs to test your value. It is a simple object containing the name of each test to perform as a property, and it's constraints as it's value. For example:
 
-Let's pretend we want to approve a value against the email and required tests. 
+```javascript
+var rules = {
+   test: constraint
+};
+```
+
+Let's pretend we want to approve a value against the `email` and `required` tests.
 
 ```javascript
 var rules = {
@@ -19,4 +25,91 @@ var rules = {
 };
 
 var result = approve.value('user@domain.com', rules);
+```
+
+The above code will check whether the value is present (`required = true`) and whether it is a valid email address (`email = true`).
+
+You'll notice we only passed a boolean as the constraint for the `required` and `email` tests. That is because the `require` and `email` tests expect no parameters. Some tests, however require one or more parameters. For instance:
+
+The `min` test that checks for a minimum length, requires a single parameter, an integer value to test against:
+
+```javascript
+var rules = {
+   min: 5
+};
+
+var result = approve.value('This text is longer than 5 characters', rules);
+```
+
+We could also pass in the parameter in an object, and ApproveJs will correctly pass the parameter to the test, for example:
+
+
+```javascript
+var rules = {
+   min: {
+      min: 5
+   }
+};
+
+var result = approve.value('This text is longer than 5 characters', rules);
+```
+
+That will do exactly the same thing, although, that seems a bit redundant. But hang on, there's a reason for that. Custom error messages.
+
+For tests that require more than one parameter, an object containing those parameters is required. For instance:
+
+The `range` test that checks whether a value has a minimum of *n* characters and a maximum of *n* characters requires two parameters, `min` and `max`. For example:
+
+```javascript
+var rules = {
+   range: {
+      min: 5,
+      max: 20
+   }
+};
+
+var result = approve.value('This text is longer than 5 characters', rules);
+```
+
+*The above test will fail, because the text is longer than 20 characters*
+
+### Custom Error Messages
+
+Each test in ApproveJs has its own default error message. If you want to return a custom message for a test, you can pass the message in the constraint. For example:
+
+```javascript
+var rules = {
+   email: {
+      message: 'Email is not a valid email address'
+   }
+};
+
+var result = approve.value('user@domain.com', rules);
+```
+
+Now, if the test should fail, your message will be passed along with the result.
+
+For tests that expect parameters, the code is the same:
+
+***Single parameter test***
+
+```javascript
+var rules = {
+   min: {
+      min: 5,
+      message: 'The text must be at least 5 characters'
+   }
+};
+```
+
+***Multiple parameter test***
+
+```javascript
+var rules = {
+   range: {
+      min: 5,
+      max: 20,
+      message: 'The text must be at least 5 characters, and no more than 20 characters'
+   }
+};
 ```
