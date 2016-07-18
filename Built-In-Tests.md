@@ -1,8 +1,25 @@
-ApproveJs ships with various test built in to get you started right away.
+ApproveJs ships with various tests built in to get you started right away.
+
+All tests return an object as a result, always containing at least two properties.
+
+```javascript
+{
+   approved: true|false,
+   errors: []
+}
+```
+
+`result.approved` will be `true` if the test passed and `false` if the test failed.
+
+`result.errors` is an array containing any error messages if the test failed. These error messages are already formatted, so you can just display them however you wish.
 
 #### ***required***:
 
    Checks if the value is not empty or null or undefined
+   
+   ```javascript
+   var result = approve.value('value', {required: true});
+   ```
 
 #### ***email***:
 
