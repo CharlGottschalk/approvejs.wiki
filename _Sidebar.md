@@ -4,4 +4,6 @@
 
 [[Validating Values|Validating-Values]]
 
+[[Test Results|Test-Results]]
+
 [[Adding Your Own Tests|Adding-Your-Own-Tests]]
