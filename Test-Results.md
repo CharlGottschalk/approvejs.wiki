@@ -17,7 +17,7 @@ Some tests, such as the [strength](Buit-In-Tests#strength) test, might return ad
 
 You can access errors returned by the result in one of two ways:
 
-##### `result.errors` property
+##### Errors Property
 
 ```javascript
 for (var i = result.errors.length - 1; i >= 0; i--) {
@@ -25,7 +25,7 @@ for (var i = result.errors.length - 1; i >= 0; i--) {
 }
 ```
 
-##### `result.each` method
+##### .each Method
 
 The result object exposes an `each()` method for easily getting to errors.
 
@@ -75,10 +75,10 @@ If we include the `title:?` property
 
 ```javascript
 var rule = {
+   title: 'Username',
    range: {
       min: 5,
-      max: 20,
-      title: 'Username'
+      max: 20
    }
 };
 ```
@@ -95,3 +95,5 @@ the result will now be
 ```
 
 The error message now includes the title: `'Username must be a minimum of 5 and a maximum of 20 characters'`.
+
+You may also pass the title as the third parameter for the `value()` method, and ApproveJs will pass it along to the error messages. If however, the `title:?` property is present in the rules object, its value will take presedence.
