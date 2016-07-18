@@ -13,9 +13,14 @@ All tests return an object as a result, always containing at least two propertie
 
 `result.errors` is an array containing any error messages if the test failed. These error messages are already formatted, so you can just display them however you wish.
 
+
+### The following rules are included in ApproveJs:
+
 #### ***required***:
 
    Checks if the value is not empty or null or undefined
+   
+   
    
    ```javascript
    var result = approve.value('value', {required: true});
