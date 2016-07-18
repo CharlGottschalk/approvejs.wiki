@@ -124,7 +124,7 @@ mytest.validate = function(value, pars) {
          var errors = [
             'You are not welcome here!',
             'Please leave!',
-            'Do not return!
+            'Do not return!'
          ];
          // Remember, you can use any logic inside this method to determine the errors, as long as you return an array of strings.
          return errors;
