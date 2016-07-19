@@ -13,7 +13,7 @@ var myTest = {};
 
 Your test **MUST** have the following two properties:
 
-`expects` - Expects is either false, if your test expects no paramaters, or an array of strings with the names of the expected parameters. For example:
+`expects` - Expects is either false if your test expects no parameters or an array of strings with the names of the expected parameters. For example:
 
 Our new test will expect two parameters. `startsWith` and `endsWith`. Let's add them:
 
@@ -41,7 +41,7 @@ myTest.message = '{title} must start with {startswith} and end with {endsWith}!'
 
 _You'll notice three placeholders in the message. You can read more about that at [test results](Test-Results)._
 
-Great, now we only need the required method that will perform our test when called by ApproveJs, `validate()`. ApproveJs will automatically call this function when testing a value against our test, and pass the value being tested as the first paramater, and the expected parameters as properties of an object, as the second parameter.
+Great, now we only need the required method that will perform our test when called by ApproveJs, `validate()`. ApproveJs will automatically call this function when testing a value against our test, and pass the value being tested as the first parameter, and the expected parameters as properties of an object, as the second parameter.
 
 ```javascript
 var myTest = {};
@@ -60,7 +60,7 @@ myTest.validate = function(value, pars) {
 
 And that's it. Now we can add the test to ApproveJs. That's easy too, thanks to the `addTest()` method. 
 
-The `addtest()` method expects two parameters:
+The `addTest()` method expects two parameters:
 
 The first parameter is the test object, like the one we just created, and the second parameter is the name of the test, as it will be accessed by a [rules](Validating-Values#the-rules-object) object.
 
@@ -97,15 +97,15 @@ var result = approve.value('Hello crazy world', rule);
 
 ---
 
-That was simple, but what if we want to return more detail? For instance, the built in [`strength`](Built-In-Tests#strength) test returns a score object with the test result.
+That was simple, but what if we want to return more detail? For instance, the built-in [`strength`](Built-In-Tests#strength) test returns a score object with the test result.
 
-Well that's easy. Your `validate()` function can simply return an object, which ApproveJs will merge with the result object of the main `approve.value()` function.
+Well, that's easy. Your test's `validate()` function can simply return an object, which ApproveJs will merge with the result object of the main `approve.value()` function.
 
 However, for it to work properly, your object **MUST** have the following.
 
 `valid` - ApproveJs needs to know whether your test succeeded or not, so you need to set this property to `true` if it succeeded or `false` if it failed.
 
-`getErrors()` - Must return an array of strings. ApproveJs will automatically call this method on your object to retrieve any errors, if your test failed and merge the errors with the main result object. Within this function, you can do whatever to determine the errors and return the array.
+`errors` - An array of strings containing the errrors of your test. ApproveJs will automatically merge the errors with the main result object and format them. Remember to add at least the `{title}` placeholder in order for ApproveJs to correctly format the error message.
 
 Let's create a new test that checks an answer to the question, "Who is the best Star Trek captain?", and have it return an object instead of a boolean.
 
@@ -120,15 +120,11 @@ mytest.validate = function(value, pars) {
    var result = {
       valid: true,
       level: 'Boss',
-      getErrors: function() {
-         var errors = [
-            'You are not welcome here!',
-            'Please leave!',
-            'Do not return!'
-         ];
-         // Remember, you can use any logic inside this method to determine the errors, as long as you return an array of strings.
-         return errors;
-      }
+      errors: [
+         'You are not welcome here!',
+         'Please leave!',
+         'Do not return!'
+      ]
    };
    if (value.indexOf('picard') < 0)
    {
