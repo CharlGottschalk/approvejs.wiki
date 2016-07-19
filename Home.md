@@ -1,8 +1,16 @@
-ApproveJs provides for simple validation. It does not attach itself to forms and inputs automatically and doesn't manipulate the DOM for you. Instead, you are left to handle the validation of a value, and displaying validation errors yourself.
+# ApproveJs
+#### A simple validation library that doesn't interfere
+![version 0.0.4](https://img.shields.io/badge/version-0.0.4-green.svg)
 
-ApproveJs is useful if you like to have control over how validation errors are displayed and when values are validated.
+When I say, doesn't interfere, I mean it doesn't attach itself to input change events or form submit events. It also doesn't manipulate the DOM for you by automatically displaying errors.
 
-Using ApproveJs you can automate validation using your own mechanisms, like attaching event handlers to inputs yourself, using event bindings from Vue.js or whatever pleases you.
+ApproveJs exposes a single method, `value()` and leaves you to decide when a value is validated and how errors are displayed.
+
+Using ApproveJs, you can automate validation however you please.
+
+Personally, I use [Vue.js](http://vuejs.org/guide/events.html) and use bindings to handle when validation occurs and display any errors.
+
+If you like to be in control or have a little OCD like me, ApproveJs is for you.
 
 ### Getting Started
 
