@@ -2,6 +2,8 @@
 
 [[Built In Tests|Built-In-Tests]]
 
+[[Configuring Tests|Configuring-Tests]]
+
 [[Validating Values|Validating-Values]]
 
 [[Test Results|Test-Results]]
