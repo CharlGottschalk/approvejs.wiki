@@ -361,6 +361,15 @@ It checks based on a 6 point score:
 - `min`: The minimum length a password must be. Default `8`.
 - `bonus`: The minimum length a password must be, higher than `min` for a bonus point. Default `10`.
 
+**Options:**
+
+- `messages`: The default error messages for the password score.
+   * `isMinimum`: `'{title} must be at least {min} characters'`
+   * `hasLower`: `'{title} must have at least 1 lower case character'`
+   * `hasUpper`: `'{title} must have at least 1 upper case character'`
+   * `hasNumber`: `'{title} must have at least 1 number'`
+   * `hasSpecial`: `'{title} must have at least 1 special character'`
+
 **Result:** 
 
 ```javascript
