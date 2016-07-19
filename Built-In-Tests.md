@@ -280,8 +280,10 @@ Checks if the value's character length is between a minimum and maximum.
 
 ```javascript
 var rule = {
-   min: 5,
-   max: 20
+   range: {
+      min: 5,
+      max: 20
+   }
 };
 var result = approve.value('Some Text', rule);
 ```
