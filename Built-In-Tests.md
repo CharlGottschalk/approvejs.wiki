@@ -356,7 +356,10 @@ It checks based on a 6 point score:
 \*Point is only awarded if value >= minimum length.
 
 
-**Parameters:** *none*
+**Parameters:**
+
+- `min`: The minimum length a password must be. Default `8`.
+- `bonus`: The minimum length a password must be, higher than `min` for a bonus point. Default `10`.
 
 **Result:** 
 
@@ -403,7 +406,10 @@ score: {
 
 ```javascript
 var rule = {
-   strength: true
+   strength: {
+      min: 8,
+      bonus: 10
+   }
 };
 var result = approve.value('Some Text 123', rule);
 ```
