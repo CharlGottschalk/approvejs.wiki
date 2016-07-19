@@ -11,7 +11,7 @@ All tests return a default object as a result, always containing at least two pr
 
 `result.errors` is an array containing any error messages if the test failed.
 
-Some tests, such as the [strength](Buit-In-Tests#strength) test, might return additional properties with the default result. Learn more from [built in tests](Buit-In-Tests).
+Some tests, such as the [strength](Buit-In-Tests#strength) test, might return additional properties with the default result. Learn more from [built in tests](Built-In-Tests).
 
 ### Accessing Errors
 
@@ -96,4 +96,4 @@ the result will now be
 
 The error message now includes the title: `'Username must be a minimum of 5 and a maximum of 20 characters'`.
 
-You may also pass the title as the third parameter for the `value()` method, and ApproveJs will pass it along to the error messages. If however, the `title:?` property is present in the rules object, its value will take presedence.
+You may also pass the title as the third parameter for the `value()` method, and ApproveJs will pass it along to the error messages. If however, the `title:?` property is present in the rules object, its value will take precedence.
