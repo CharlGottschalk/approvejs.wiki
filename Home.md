@@ -2,7 +2,7 @@ ApproveJs provides for simple validation. It does not attach itself to forms and
 
 ApproveJs is useful if you like to have control over how validation errors are displayed and when values are validated.
 
-Using ApproveJs you can automate validation using your own mechanisms like attaching event handlers to inputs yourself, using event bindings from Vue.js or whatever pleases you.
+Using ApproveJs you can automate validation using your own mechanisms, like attaching event handlers to inputs yourself, using event bindings from Vue.js or whatever pleases you.
 
 ### Getting Started
 
@@ -41,5 +41,11 @@ Using ApproveJs you can automate validation using your own mechanisms like attac
 #### More
 
 [[Built In Tests|Built-In-Tests]]
+
+[[Configuring Tests|Configuring-Tests]]
+
+[[Validating Values|Validating-Values]]
+
+[[Test Results|Test-Results]]
 
 [[Adding Your Own Tests|Adding-Your-Own-Tests]]
