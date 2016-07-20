@@ -95,5 +95,3 @@ the result will now be
 ```
 
 The error message now includes the title: `'Username must be a minimum of 5 and a maximum of 20 characters'`.
-
-You may also pass the title as the third parameter for the `value()` method, and ApproveJs will pass it along to the error messages. If however, the `title:?` property is present in the rules object, its value will take precedence.
