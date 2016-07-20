@@ -1,6 +1,6 @@
 # ApproveJs
 #### A simple validation library that doesn't interfere
-![version 0.0.4](https://img.shields.io/badge/version-0.0.4-green.svg)
+![version 0.0.5](https://img.shields.io/badge/version-0.0.5-green.svg) [![Build Status](https://travis-ci.org/CharlGottschalk/approvejs.svg?branch=master)](https://travis-ci.org/CharlGottschalk/approvejs)
 
 When I say, doesn't interfere, I mean it doesn't attach itself to input change events or form submit events. It also doesn't manipulate the DOM for you by automatically displaying errors.
 
@@ -12,40 +12,51 @@ Personally, I use [Vue.js](http://vuejs.org/guide/events.html) and use bindings 
 
 If you like to be in control or have a little OCD like me, ApproveJs is for you.
 
-### Getting Started
+You can also easily [extend](https://github.com/CharlGottschalk/approvejs/wiki/Adding-Your-Own-Tests) ApproveJs with your own tests.
 
-1. Get the library
+### Installation
 
-   Via Bower:
+##### Standalone
 
-   ```
-   $bower install approvejs
-   ```
+<a href="https://github.com/CharlGottschalk/approvejs/releases"
+style="color: #fff; background-color: #6496c8; margin: 0 10px 0 0; padding: 15px 45px; font-size: 32px; line-height: 1.8; box-shadow: 0 2px 2px rgba(204, 197, 185, 0.5);"> Download Latest Release </a>
 
-   Via download:
+Add a `script` tag to the library before the end of your closing `<body>` tag
 
-   [Download](https://github.com/CharlGottschalk/approvejs/releases)
-2. Include the library before the end of your `</body>` tag
+```html
+<script src="approve.min.js"></script>
+```
 
-   ```html
-   <script src="approve.min.js"></script>
-   ```
-3. Now you can approve / validate values
+##### Bower
 
-   ```javascript
-   var result = approve.value('hello world', {required: true});
+In your terminal run:
 
-   if (result.approved) {
-      // Value is approved - do something
-   } else {
-      // Do something with the errors
-      result.each(function(error) {
-         console.log(error);
-      });
-   }
-   ```
+```
+$ bower install approvejs
+```
 
-***
+Add a `script` tag to the library before the end of your closing `<body>` tag
+
+```html
+<script src="bower_components/approvejs/dist/approve.min.js"></script>
+```
+
+
+##### Node
+
+In your terminal run:
+
+```
+$ npm install approvejs
+```
+
+Require `approvejs`.
+
+```javascript
+var approve = require('approvejs');
+```
+---
+
 #### More
 
 [[Built In Tests|Built-In-Tests]]
