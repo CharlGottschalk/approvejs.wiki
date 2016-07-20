@@ -97,4 +97,4 @@ var rules = {
 var result = approve.value('This text is longer than 5 characters', rules);
 ```
 
-*If an expected parameter is not present in the rules, ApproveJs will log an error to the console letting you know.*
+*If an expected parameter is not present in the rules, ApproveJs will throw an error to the console letting you know.*
