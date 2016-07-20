@@ -2,8 +2,8 @@ All tests return a default object as a result, always containing at least two pr
 
 ```javascript
 {
-   approved: true|false,
-   errors: []
+    approved: true|false,
+    errors: []
 }
 ```
 
@@ -21,7 +21,7 @@ You can access errors returned by the result in one of two ways:
 
 ```javascript
 for (var i = result.errors.length - 1; i >= 0; i--) {
-   console.log(result.errors[i]);
+    console.log(result.errors[i]);
 }
 ```
 
@@ -31,7 +31,7 @@ The result object exposes an `each()` method for easily getting to errors.
 
 ```javascript
 result.each(function(error) {
-   console.log(error);
+    console.log(error);
 });
 ```
 
@@ -49,10 +49,10 @@ The rule, without the `title:?` property
 
 ```javascript
 var rule = {
-   range: {
-      min: 5,
-      max: 20
-   }
+    range: {
+        min: 5,
+        max: 20
+    }
 };
 
 var result = approve.value('Some text', rule);
@@ -62,10 +62,10 @@ will return the following result if the test fails
 
 ```javascript
 {
-   approved: false,
-   errors: [
-      'must be a minimum of 5 and a maximum of 20 characters'
-   ]
+    approved: false,
+    errors: [
+        'must be a minimum of 5 and a maximum of 20 characters'
+    ]
 }
 ```
 
@@ -75,11 +75,11 @@ If we include the `title:?` property
 
 ```javascript
 var rule = {
-   title: 'Username',
-   range: {
-      min: 5,
-      max: 20
-   }
+    title: 'Username',
+    range: {
+        min: 5,
+        max: 20
+    }
 };
 ```
 
@@ -87,10 +87,10 @@ the result will now be
 
 ```javascript
 {
-   approved: false,
-   errors: [
-      'Username must be a minimum of 5 and a maximum of 20 characters'
-   ]
+    approved: false,
+    errors: [
+        'Username must be a minimum of 5 and a maximum of 20 characters'
+    ]
 }
 ```
 
