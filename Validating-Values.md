@@ -12,7 +12,7 @@ The rules object is how you will tell ApproveJs to test your value. It is a simp
 
 ```javascript
 var rules = {
-   test: constraint
+    test: constraint
 };
 ```
 
@@ -20,8 +20,8 @@ Let's pretend we want to approve a value against the `email` and `required` test
 
 ```javascript
 var rules = {
-   required: true,
-   email: true
+    required: true,
+    email: true
 };
 
 var result = approve.value('user@domain.com', rules);
@@ -33,7 +33,7 @@ You'll notice we only passed a boolean as the constraint for the `required` and 
 
 ```javascript
 var rules = {
-   email: true
+    email: true
 };
 ```
 
@@ -41,7 +41,7 @@ will do exactly the same as:
 
 ```javascript
 var rules = {
-   email: 0
+    email: 0
 };
 ```
 
@@ -49,7 +49,7 @@ or:
 
 ```javascript
 var rules = {
-   email: 'doodoo'
+    email: 'doodoo'
 };
 ```
 
@@ -61,7 +61,7 @@ The `min` test that checks for a minimum length, expects a single parameter, an 
 
 ```javascript
 var rules = {
-   min: 5
+    min: 5
 };
 
 var result = approve.value('This text is longer than 5 characters', rules);
@@ -72,9 +72,9 @@ We could also pass in the parameter in an object, and ApproveJs will correctly p
 
 ```javascript
 var rules = {
-   min: {
-      min: 5
-   }
+    min: {
+        min: 5
+    }
 };
 
 var result = approve.value('This text is longer than 5 characters', rules);
@@ -88,10 +88,10 @@ The `range` test that checks whether a value has a minimum of *n* characters and
 
 ```javascript
 var rules = {
-   range: {
-      min: 5,
-      max: 20
-   }
+    range: {
+        min: 5,
+        max: 20
+    }
 };
 
 var result = approve.value('This text is longer than 5 characters', rules);
