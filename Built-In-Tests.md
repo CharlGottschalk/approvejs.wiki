@@ -292,25 +292,26 @@ var result = approve.value('Some Text', rule);
 
 #### **equal**
 
-Checks if the value equals the value of another field.
+Checks if the value equals another value.
 
 **Parameters:** 
 
-- `field`: `id` of form `input` to test against
+- `value`: The other value to compare with.
+- `field`: The name of the other value for correctly formatting errors.
 
 **Result:** *default*
 
-**Message:** `'{title} must be equal to {field}'`
+**Message:** `'{field} must be equal to {title}'`
 
 ###### Example:
 
-```html
-<input id="password" type="password" />
-```
-
 ```javascript
 var rule = {
-   equal: 'password'
+   title: 'Password'
+   equal: {
+      value: 'Other text',
+      field: 'Confirm Password'
+   }
 };
 var result = approve.value('Some Text', rule);
 ```
