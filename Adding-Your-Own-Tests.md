@@ -159,4 +159,4 @@ if (!result.approved) {
 
 Notice how the level property of the custom test's result, was merged with the main result. Neat!.
 
-And that's it. If you want more detail, you can have a look at the `strength` test located in `src/approve.strength.js`.
+And that's it.
