@@ -21,7 +21,7 @@ Checks if the value is not empty or null or undefined.
 
 ```javascript
 var rule = {
-   required: true
+    required: true
 };
 var result = approve.value('value', rule);
 ```
@@ -42,7 +42,7 @@ Checks if the value is a valid email address.
 
 ```javascript
 var rule = {
-   email: true
+    email: true
 };
 var result = approve.value('user@domain.com', rule);
 ```
@@ -63,7 +63,7 @@ Check if the value is a valid web address.
 
 ```javascript
 var rule = {
-   url: true
+    url: true
 };
 var result = approve.value('http://www.domain.com', rule);
 ```
@@ -84,7 +84,7 @@ Checks if the value is a valid credit card number.
 
 ```javascript
 var rule = {
-   cc: true
+    cc: true
 };
 var result = approve.value('000000000000000', rule);
 ```
@@ -105,7 +105,7 @@ Checks if the value contains both letters and numbers.
 
 ```javascript
 var rule = {
-   alphaNumeric: true
+    alphaNumeric: true
 };
 var result = approve.value('Some Text 123', rule);
 ```
@@ -126,7 +126,7 @@ Checks if the value is a number.
 
 ```javascript
 var rule = {
-   numeric: true
+    numeric: true
 };
 var result = approve.value(123, rule);
 ```
@@ -147,7 +147,7 @@ Checks if the value contains only letters.
 
 ```javascript
 var rule = {
-   alpha: true
+    alpha: true
 };
 var result = approve.value('Some Text', rule);
 ```
@@ -168,7 +168,7 @@ Checks if the value is a valid decimal.
 
 ```javascript
 var rule = {
-   decimal: true
+    decimal: true
 };
 var result = approve.value(10.50, rule);
 ```
@@ -189,7 +189,7 @@ Checks if the value is a valid currency value.
 
 ```javascript
 var rule = {
-   currency: true
+    currency: true
 };
 var result = approve.value(9.99, rule);
 ```
@@ -210,7 +210,7 @@ Checks if the value is a valid ipv4 or ipv6 address.
 
 ```javascript
 var rule = {
-   ip: true
+    ip: true
 };
 var result = approve.value('192.16.118.25', rule);
 ```
@@ -233,7 +233,7 @@ Checks if the value has a minimum of _n_ characters.
 
 ```javascript
 var rule = {
-   min: 5
+    min: 5
 };
 var result = approve.value('Some Text', rule);
 ```
@@ -256,7 +256,7 @@ Checks if the value has a maximum of _n_ characters.
 
 ```javascript
 var rule = {
-   max: 20
+    max: 20
 };
 var result = approve.value('Some Text', rule);
 ```
@@ -280,10 +280,10 @@ Checks if the value's character length is between a minimum and maximum.
 
 ```javascript
 var rule = {
-   range: {
-      min: 5,
-      max: 20
-   }
+    range: {
+        min: 5,
+        max: 20
+    }
 };
 var result = approve.value('Some Text', rule);
 ```
@@ -307,11 +307,11 @@ Checks if the value equals another value.
 
 ```javascript
 var rule = {
-   title: 'Password'
-   equal: {
-      value: 'Other text',
-      field: 'Confirm Password'
-   }
+    title: 'Password'
+    equal: {
+        value: 'Other text',
+        field: 'Confirm Password'
+    }
 };
 var result = approve.value('Some Text', rule);
 ```
@@ -334,7 +334,7 @@ Checks if the value passes a custom regular expression.
 
 ```javascript
 var rule = {
-   format: /^[A-Za-z]+$/
+    format: /^[A-Za-z]+$/
 };
 var result = approve.value('Some Text', rule);
 ```
@@ -379,14 +379,14 @@ message: '',
 minimum: config.minimum,
 minimumBonus: config.minimumBonus,
 score: {
-   value: 0,
-   isMinimum: false,
-   hasLower: false,
-   hasUpper: false,
-   hasNumber: false,
-   hasSpecial: false,
-   isBonus: false,
-   strength: 0
+    value: 0,
+    isMinimum: false,
+    hasLower: false,
+    hasUpper: false,
+    hasNumber: false,
+    hasSpecial: false,
+    isBonus: false,
+    strength: 0
 }
 ```
 
@@ -416,10 +416,10 @@ score: {
 
 ```javascript
 var rule = {
-   strength: {
-      min: 8,
-      bonus: 10
-   }
+    strength: {
+        min: 8,
+        bonus: 10
+    }
 };
 var result = approve.value('Some Text 123', rule);
 ```
@@ -432,9 +432,9 @@ You can pass multiple tests with your rules object:
 
 ```javascript
 var rule = {
-   required: true,
-   format: /^[A-Za-z]+$/,
-   min: 5,
-   max: 20
+    required: true,
+    format: /^[A-Za-z]+$/,
+    min: 5,
+    max: 20
 };
 ```
