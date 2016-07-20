@@ -21,8 +21,8 @@ Our new test will expect two parameters. `startsWith` and `endsWith`. Let's add 
 var myTest = {};
 // Add the parameters we expect
 mysTest.expects = [
-   'startsWith',
-   'endsWith'
+    'startsWith',
+    'endsWith'
 ];
 ```
 
@@ -32,8 +32,8 @@ The next required property is `message`, which will hold the default error messa
 var myTest = {};
 // Add the parameters we expect
 mysTest.expects = [
-   'startsWith',
-   'endsWith'
+    'startsWith',
+    'endsWith'
 ];
 // Add the default error message
 myTest.message = '{title} must start with {startswith} and end with {endsWith}!';
@@ -47,14 +47,14 @@ Great, now we only need the required method that will perform our test when call
 var myTest = {};
 // Add the parameters we expect
 mysTest.expects = [
-   'startsWith',
-   'endsWith'
+     'startsWith',
+     'endsWith'
 ];
 // Add the default error message
 myTest.message = '{title} must start with {startswith} and end with {endsWith}!';
 // Add the required validation method
 myTest.validate = function(value, pars) {
- return value.startsWith(pars.startsWith) && value.endsWith(pars.endsWith);
+     return value.startsWith(pars.startsWith) && value.endsWith(pars.endsWith);
 };
 ```
 
@@ -68,14 +68,14 @@ The first parameter is the test object, like the one we just created, and the se
 var myTest = {};
 // Add the parameters we expect
 myTest.expects = [
-   'startsWith',
-   'endsWith'
+    'startsWith',
+    'endsWith'
 ];
 // Add the default error message
 myTest.message = '{title} must start with {startswith} and end with {endsWith}!';
 // Add the required validation method
 myTest.validate = function(value, pars) {
-   return value.startsWith(pars.startsWith) && value.endsWith(pars.endsWith);
+    return value.startsWith(pars.startsWith) && value.endsWith(pars.endsWith);
 };
 // Add the test to ApproveJs
 approve.addTest(myTest, 'myTest');
@@ -86,10 +86,10 @@ Awesome! Now we can use our new test:
 ```javascript
 // Let's instantiate a rules object.
 var rule = {
-   myTest: {
-      startswith: 'Hello',
-      endsWith: 'world'
-   }
+    myTest: {
+        startswith: 'Hello',
+        endsWith: 'world'
+    }
 };
 // Let's test a value with our new test.
 var result = approve.value('Hello crazy world', rule);
@@ -117,19 +117,19 @@ mysTest2.expects = false;
 mytest.message = 'Wrong! The correct answer for {title} is Captain Picard.'; // Guys, please don't kill me if you disagree.
 // Add the required validation method
 mytest.validate = function(value, pars) {
-   var result = {
-      valid: true,
-      level: 'Boss',
-      errors: [
-         'You are not welcome here!',
-         'Please leave!',
-         'Do not return!'
+    var result = {
+        valid: true,
+        level: 'Boss',
+        errors: [
+            'You are not welcome here!',
+            'Please leave!',
+            'Do not return!'
       ]
    };
    if (value.indexOf('picard') < 0)
    {
-      result.valid = false;
-      result.level = 'Idiot';
+        result.valid = false;
+        result.level = 'Idiot';
    }
    return result;
 };
@@ -142,18 +142,18 @@ Now let's test a value:
 ```javascript
 // Let's instantiate a rules object.
 var rule = {
-   myTest2: true
+    myTest2: true
 };
 // Let's test a value with our new test.
 var result = approve.value('Captain kirk', rule);
 // Did we pass the test?
 if (!result.approved) {
-   // Nope we failed. Let's log the errors.
-   result.each(function(error) {
-      console.log(error);
-   });
-   // Let's just alert the level of this answer as well.
-   alert('You are an ' + result.level);
+    // Nope we failed. Let's log the errors.
+    result.each(function(error) {
+        console.log(error);
+    });
+    // Let's just alert the level of this answer as well.
+    alert('You are an ' + result.level);
 }
 ```
 
