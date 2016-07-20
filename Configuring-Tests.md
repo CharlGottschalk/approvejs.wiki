@@ -41,19 +41,13 @@ var rules = {
 
 If you do not pass a custom error message with your rules, the default message for each test will be used. ApproveJs automatically formats these messages for you by replacing placeholders with values. Each default message has a `{title}` placeholder. This placeholder is replaced with the title of your value, but before ApproveJs can format the message, you need to provide the title, otherwise it will simply be replaced with an empty string. For more information, read [test results](Test-Result).
 
-You can pass the title of your value either by adding a `title` property to the rules object:
+You can pass the title of your value by adding a `title` property to the rules object:
 
 ```javascript
 var rules = {
    title: 'Username',
    test: constraint
 };
-```
-
-or by passing it as a third parameter to the `approve.value()` method:
-
-```javascript
-var result = approve.value('iambatman', rules, 'Username');
 ```
 
 ### Configuring Tests
