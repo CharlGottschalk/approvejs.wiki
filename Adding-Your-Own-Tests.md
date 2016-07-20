@@ -47,14 +47,14 @@ Great, now we only need the required method that will perform our test when call
 var myTest = {};
 // Add the parameters we expect
 mysTest.expects = [
-     'startsWith',
-     'endsWith'
+    'startsWith',
+    'endsWith'
 ];
 // Add the default error message
 myTest.message = '{title} must start with {startswith} and end with {endsWith}!';
 // Add the required validation method
 myTest.validate = function(value, pars) {
-     return value.startsWith(pars.startsWith) && value.endsWith(pars.endsWith);
+    return value.startsWith(pars.startsWith) && value.endsWith(pars.endsWith);
 };
 ```
 
