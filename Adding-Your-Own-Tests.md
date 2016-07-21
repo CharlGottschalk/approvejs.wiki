@@ -114,9 +114,9 @@ var myTest2 = {};
 // We don't expect any parameters
 mysTest2.expects = false;
 // Add the default error message
-mytest.message = 'Wrong! The correct answer for {title} is Captain Picard.'; // Guys, please don't kill me if you disagree.
+myTest2.message = 'Wrong! The correct answer for {title} is Captain Picard.'; // Guys, please don't kill me if you disagree.
 // Add the required validation method
-mytest.validate = function(value, pars) {
+myTest2.validate = function(value, pars) {
     var result = {
         valid: true,
         level: 'Boss',
