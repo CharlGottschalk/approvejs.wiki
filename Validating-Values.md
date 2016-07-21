@@ -1,6 +1,6 @@
 Validating values with ApproveJs is easy.
 
-To run a test, ApproveJs exposes a single method called `value()`, that requires two parameters. The first parameter is the value you wish to test, and the second parameter is an object containing the rules you wish to test against.
+To run a test, ApproveJs exposes a single method called `value()` that requires two parameters. The first parameter is the value you wish to test, and the second parameter is an object containing the rules you wish to test against.
 
 ```javascript
 approve.value('value', rules);
