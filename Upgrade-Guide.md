@@ -2,7 +2,7 @@
 
 ---
 
-### Upgrading To 1.0.0 From <= 0.0.6
+## Upgrading To 1.0.0 From <= 0.0.6
 
 ##### Strength Test
 
