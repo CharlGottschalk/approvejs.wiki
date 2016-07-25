@@ -374,23 +374,21 @@ It checks based on a 6 point score:
 **Result:** 
 
 ```javascript
-{           
-message: '',
-minimum: config.minimum,
-minimumBonus: config.minimumBonus,
-score: {
-    value: 0,
-    isMinimum: false,
-    hasLower: false,
-    hasUpper: false,
-    hasNumber: false,
-    hasSpecial: false,
-    isBonus: false,
-    strength: 0
+{
+    **default**
+    strength: string,
+    points: integer,
+    isMinimum: boolean,
+    hasLower: boolean,
+    hasUpper: boolean,
+    hasNumber: boolean,
+    hasSpecial: boolean,
+    isBonus: boolean,
+    percent: integer
 }
 ```
 
-- `result.message`: The strength of the string based on points.
+- `result.strength`: The strength of the string based on points.
    * 0: 'Very Weak',
    * 1: 'Weak',
    * 2: 'Better',
@@ -398,16 +396,14 @@ score: {
    * 4: 'Acceptable',
    * 5: 'Strong',
    * 6: 'Very Strong'
-- `result.minimum`: The assigned minimum length
-- `result.minimumBonus`: The assigned minimum bonus length
-- `result.score.value`: The calculated points
-- `result.score.isMinimum`: Length >= minimum
-- `result.score.hasLower`: Has at least one lower case character
-- `result.score.hasUpper`: Has at least one upper case character
-- `result.score.hasNumber`: Has at least one number
-- `result.score.hasSpecial`: Has at least one special character
-- `result.score.isBonus`: Length >= minimum bonus length
-- `result.score.strength`: The strength percentage 0% to 100%
+- `result.points`: The calculated points
+- `result.isMinimum`: Length >= minimum
+- `result.hasLower`: Has at least one lower case character
+- `result.hasUpper`: Has at least one upper case character
+- `result.hasNumber`: Has at least one number
+- `result.hasSpecial`: Has at least one special character
+- `result.isBonus`: Length >= bonus length
+- `result.percent`: The strength percentage (%) 0 to 100
 
 
 **Message:** `'{title} did not pass the strength test.'`
