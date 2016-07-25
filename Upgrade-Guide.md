@@ -1,3 +1,7 @@
+##### [Upgrading to 1.0.0 from <= 0.0.6](#upgrading-to-100-from--006)
+
+---
+
 ### Upgrading To 1.0.0 From <= 0.0.6
 
 ##### Strength Test
