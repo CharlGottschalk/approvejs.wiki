@@ -4,7 +4,7 @@
 
 ## Upgrading To 1.0.0 From <= 0.0.6
 
-##### Strength Test
+#### Strength Test
 
 The only major changes made is to the [strength](Built-In-Tests#strength) test. The resulting properties after running this test has been renamed to make more sense and moved from the nested `.score` object to the root of the result.
 
@@ -20,7 +20,7 @@ var rule = {
 var result = approve.value('some text', rule);
 ```
 
-The result (< v1.0.0) would look like the following:
+###### The result (< v1.0.0) would look like the following:
 
 ```javascript
 {
@@ -42,7 +42,7 @@ The result (< v1.0.0) would look like the following:
 }
 ```
 
-From v1.0.0 the result will now be:
+###### From v1.0.0 the result will now be:
 
 ```javascript
 {
@@ -70,6 +70,6 @@ From v1.0.0 the result will now be:
 8. `result.score.isBonus` is now `result.isBonus`
 9. `result.score.strength` is now `result.percent`
 
-### Versioning
+#### Versioning
 
 I initially used a custom versioning system, but to avoid confusion and follow the standard, ApproveJs will now follow proper semantic versioning ([semver](http://semver.org/)).
