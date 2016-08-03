@@ -76,9 +76,17 @@ Checks if the value is a valid credit card number.
 
 **Parameters:** *none*
 
-**Result:** *default*
+**Result:**
 
-**Message:** `'{title} must be a valid credit card number'`
+```javascript
+{
+    **default**
+    scheme: string
+}
+```
+`scheme`: The credit card scheme i.e. `'American Express'`
+
+**Message:** `'{title} is not a valid credit card number'`
 
 ###### Example:
 
