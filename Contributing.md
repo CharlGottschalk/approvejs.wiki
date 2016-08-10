@@ -44,11 +44,11 @@ The version number needs to be bumped in the following files:
 
 ##### 2. Lint
 
-Before you compile the library, you need to lint to make sure your code is clean.
+Before you compile the library, you need to lint to check for errors and potential problems in your code. Fix any problems that appear before continuing. 
 
 In your terminal, run `gulp lint`.
 
-*If you created an additional file, remember to add it to the `lintFiles` array in the `gulpfile.js`.*
+*If you created an additional file, remember to add it to the `lintFiles` array in `gulpfile.js`.*
 
 ##### 3. Compile
 
