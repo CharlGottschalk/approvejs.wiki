@@ -12,4 +12,6 @@
 
 ---
 
+[[Contributing|Contributing]]
+
 [[Upgrade Guide|Upgrade-Guide]]
