@@ -64,7 +64,7 @@ var approve = require('approvejs');
 
 ---
 
-If you would like to contribute to the project, please read [how to contribite][Contributing].
+If you would like to contribute to the project, please read [[how to contribute|Contributing]].
 
 ---
 
