@@ -82,6 +82,8 @@ Check to see if all tests pass, and fix any errors.
 
 *If you created a new test or feature, make sure to add a `describe()` or `it()` for it in `test/tests.js`.*
 
+ApproveJs uses [mocha](https://mochajs.org) and [chai](http://chaijs.com/) assertion library for testing.
+
 ##### 5. Commit
 
 If everything checks out and all tests pass, commit the changes to your forked copy.
