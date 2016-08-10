@@ -104,7 +104,7 @@ For an example, please see `src/_03.approve.creditcard.js`.
 
 If your change includes an additional / new file inside the `src/` folder, please make sure you name it correctly. When the gulp task compiles the library, it appends each file according to an order, represented by a number in each file's name.
 
-Each file's name starts with an underscore `_` followed by a number representing the order in which to compile the file, followed by a `.approve`, followed by another dot `.`, followed by the name of the feature or test, followed by `.js`. For example:
+Each file's name starts with an underscore `_` followed by a number representing the order in which to compile the file, followed by `.approve`, followed by another dot `.`, followed by the name of the feature or test, followed by `.js`. For example:
 
 ```
 _.03.approve.creditcard.js
