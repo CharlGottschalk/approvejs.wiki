@@ -3,7 +3,7 @@ If you would like to contribute to ApproveJs, thank you. Here's how you do it.
 1. [Fork](https://help.github.com/articles/fork-a-repo/) your own copy of the repo.
 2. [Clone](https://help.github.com/articles/cloning-a-repository/) your newly forked copy to your local machine.
 3. Open a terminal / command line and `cd` to the root directory.
-4. install dev dependencies. In your terminal, run `npm install`.
+4. Install dev dependencies. In your terminal, run `npm install`.
 
 Once NPM has finished installing all dependecies, you can make any changes you want.
 
