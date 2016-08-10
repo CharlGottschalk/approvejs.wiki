@@ -44,7 +44,11 @@ The version number needs to be bumped in the following files:
 
 Before you compile the library, you need to lint to check for errors and potential problems in your code. Fix any problems that appear before continuing. 
 
-In your terminal, run `gulp lint`.
+In your terminal, run:
+
+````
+gulp lint
+```
 
 *If you created an additional file, remember to add it to the `lintFiles` array in `gulpfile.js`.*
 
@@ -52,13 +56,27 @@ In your terminal, run `gulp lint`.
 
 Now you can compile the library. This will create the distribution (`dist/*`) files, and update the documentation.
 
-In your terminal, run `gulp`.
+In your terminal, run:
+
+```
+gulp
+```
 
 ##### 4. Test
 
 Now you need to make sure the code doesn't break. 
 
-In your terminal, run `gulp test` or `npm run-script test`.
+In your terminal, run:
+
+```
+gulp test
+```
+
+or
+
+```
+npm run-script test
+```
 
 Check to see if all tests pass, and fix any errors.
 
