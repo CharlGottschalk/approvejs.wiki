@@ -107,7 +107,7 @@ If your change includes an additional / new file inside the `src/` folder, pleas
 Each file's name starts with an underscore `_` followed by a number representing the order in which to compile the file, followed by `.approve`, followed by another dot `.`, followed by the name of the feature or test, followed by `.js`. For example:
 
 ```
-_.03.approve.creditcard.js
+_03.approve.creditcard.js
 ```
 
 The following files should never be renamed:
