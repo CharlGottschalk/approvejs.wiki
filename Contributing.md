@@ -40,8 +40,6 @@ The version number needs to be bumped in the following files:
 ![stable x.x.x](https://img.shields.io/badge/stable-x.x.x-green.svg)
 ```
 
-      
-
 ##### 2. Lint
 
 Before you compile the library, you need to lint to check for errors and potential problems in your code. Fix any problems that appear before continuing. 
